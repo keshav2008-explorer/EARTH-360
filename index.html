@@ -275,6 +275,158 @@
 
   </main>
 
+<section class="discover-section" id="about">
+
+  <div class="section-heading">
+    <span class="eyebrow">THE WORLD AWAITS</span>
+
+    <h2>Discover Our <span>Planet.</span></h2>
+
+    <p>
+      Explore the incredible systems, environments
+      and mysteries that make Earth our home.
+    </p>
+  </div>
+
+  <div class="discover-grid">
+
+    <div class="discover-card">
+      <div class="card-icon">🌍</div>
+      <h3>Inside Earth</h3>
+      <p>Journey beneath the surface and discover Earth's hidden layers.</p>
+      <span>EXPLORE →</span>
+    </div>
+
+    <div class="discover-card">
+      <div class="card-icon">☁️</div>
+      <h3>Atmosphere</h3>
+      <p>Discover the layers of air surrounding our living planet.</p>
+      <span>EXPLORE →</span>
+    </div>
+
+    <div class="discover-card">
+      <div class="card-icon">🌊</div>
+      <h3>Ocean World</h3>
+      <p>Explore the mysterious depths of Earth's oceans.</p>
+      <span>EXPLORE →</span>
+    </div>
+
+    <div class="discover-card">
+      <div class="card-icon">🌦️</div>
+      <h3>Climate & Weather</h3>
+      <p>Understand the forces shaping Earth's climate.</p>
+      <span>EXPLORE →</span>
+    </div>
+
+    <div class="discover-card">
+      <div class="card-icon">🌳</div>
+      <h3>Biomes & Habitats</h3>
+      <p>Discover the diverse ecosystems of our planet.</p>
+      <span>EXPLORE →</span>
+    </div>
+
+    <div class="discover-card">
+      <div class="card-icon">🦁</div>
+      <h3>Animal Kingdom</h3>
+      <p>Explore the extraordinary diversity of life on Earth.</p>
+      <span>EXPLORE →</span>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+.discover-section {
+  padding: 110px 7%;
+  background: #030812;
+  min-height: 100vh;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.eyebrow {
+  color: #40aaff;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.section-heading h2 {
+  font-size: clamp(35px, 5vw, 58px);
+  margin: 18px 0;
+}
+
+.section-heading h2 span {
+  color: #42aaff;
+}
+
+.section-heading p {
+  color: #8fa2b9;
+  line-height: 1.8;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.discover-card {
+  padding: 35px 28px;
+  min-height: 260px;
+  border-radius: 22px;
+  background: rgba(13, 34, 58, 0.55);
+  border: 1px solid rgba(65, 158, 225, 0.22);
+  backdrop-filter: blur(18px);
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+.discover-card:hover {
+  transform: translateY(-9px);
+  border-color: #35aaff;
+  box-shadow: 0 15px 40px #0876d126;
+}
+
+.card-icon {
+  font-size: 38px;
+  margin-bottom: 22px;
+}
+
+.discover-card h3 {
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.discover-card p {
+  color: #9aabc1;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.discover-card span {
+  color: #42aaff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 800px) {
+  .discover-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .discover-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
   <script type="importmap">
   {
     "imports": {
