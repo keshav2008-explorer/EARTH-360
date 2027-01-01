@@ -720,6 +720,137 @@
 
       renderer.setSize(width, height);
     });
+  
+// ==================================
+// EARTH 360 - 3D EXPERIENCE MODELS
+// ==================================
+
+document.querySelectorAll(".experience-visual").forEach((box, index) => {
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    40,
+    1,
+    0.1,
+    100
+  );
+
+  camera.position.z = 3.5;
+
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true
+  });
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 1.5)
+  );
+
+  box.querySelector("span").style.display = "none";
+  box.appendChild(renderer.domElement);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+  const light = new THREE.PointLight(0x42aaff, 3);
+  light.position.set(3, 3, 4);
+  scene.add(light);
+
+  if (index === 0) {
+    // EARTH MODEL
+    const geometry = new THREE.SphereGeometry(1, 48, 48);
+
+    const loader = new THREE.TextureLoader();
+
+    loader.load(
+      "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+      texture => {
+        const earth = new THREE.Mesh(
+          geometry,
+          new THREE.MeshStandardMaterial({
+            map: texture,
+            roughness: 1
+          })
+        );
+
+        group.add(earth);
+      }
+    );
+
+  } else if (index === 1) {
+    // EARTH INTERIOR MODEL
+    const layers = [
+      { radius: 1, color: 0x285c91 },
+      { radius: 0.78, color: 0xd87835 },
+      { radius: 0.55, color: 0xf1a13b },
+      { radius: 0.3, color: 0xffd16a }
+    ];
+
+    layers.forEach(layer => {
+      const sphere = new THREE.Mesh(
+        new THREE.SphereGeometry(layer.radius, 40, 40),
+        new THREE.MeshStandardMaterial({
+          color: layer.color,
+          roughness: 0.65
+        })
+      );
+
+      group.add(sphere);
+    });
+
+  } else {
+    // OCEAN MODEL
+    const ocean = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 48, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0x087fc4,
+        metalness: 0.25,
+        roughness: 0.3
+      })
+    );
+
+    group.add(ocean);
+
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1.12, 0.025, 12, 80),
+      new THREE.MeshBasicMaterial({
+        color: 0x42c5ff
+      })
+    );
+
+    ring.rotation.x = 0.8;
+    group.add(ring);
+  }
+
+  function resizeModel() {
+    const width = box.clientWidth;
+    const height = box.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+  }
+
+  resizeModel();
+
+  window.addEventListener("resize", resizeModel);
+
+  function animateModel() {
+    requestAnimationFrame(animateModel);
+
+    group.rotation.y += 0.006;
+
+    renderer.render(scene, camera);
+  }
+
+  animateModel();
+
+});
+
   </script>
 
   <script>
