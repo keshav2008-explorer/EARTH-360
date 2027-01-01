@@ -435,6 +435,174 @@
   }
   </script>
 
+<section class="experience-section" id="experiences">
+
+  <div class="experience-heading">
+    <span>GO BEYOND THE SURFACE</span>
+    <h2>Experience Earth <b>360°</b></h2>
+    <p>Look closer. Explore deeper. Understand better.</p>
+  </div>
+
+  <div class="experience-grid">
+
+    <div class="experience-card">
+      <div class="experience-visual earth-visual">
+        <span>🌎</span>
+      </div>
+      <div class="experience-info">
+        <small>01 · PLANET EXPLORATION</small>
+        <h3>Our Living Planet</h3>
+        <p>Explore Earth's continents, oceans and incredible geography.</p>
+        <a href="#explore">DISCOVER EXPERIENCE ↗</a>
+      </div>
+    </div>
+
+    <div class="experience-card">
+      <div class="experience-visual core-visual">
+        <span>🌋</span>
+      </div>
+      <div class="experience-info">
+        <small>02 · EARTH SCIENCE</small>
+        <h3>Journey Inside Earth</h3>
+        <p>Discover the hidden structure beneath Earth's surface.</p>
+        <a href="#about">DISCOVER EXPERIENCE ↗</a>
+      </div>
+    </div>
+
+    <div class="experience-card">
+      <div class="experience-visual ocean-visual">
+        <span>🌊</span>
+      </div>
+      <div class="experience-info">
+        <small>03 · OCEAN EXPLORATION</small>
+        <h3>Into The Deep</h3>
+        <p>Explore the fascinating underwater world of our planet.</p>
+        <a href="#about">DISCOVER EXPERIENCE ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+.experience-section {
+  padding: 110px 7%;
+  background: #02050b;
+}
+
+.experience-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.experience-heading > span {
+  color: #42aaff;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.experience-heading h2 {
+  font-size: clamp(34px, 5vw, 55px);
+  margin: 20px 0;
+}
+
+.experience-heading b {
+  color: #42aaff;
+}
+
+.experience-heading p {
+  color: #8fa2b9;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.experience-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgba(12, 27, 46, 0.75);
+  border: 1px solid #1b3c59;
+  transition: 0.4s;
+}
+
+.experience-card:hover {
+  transform: translateY(-8px);
+  border-color: #329de7;
+  box-shadow: 0 15px 45px #0876d133;
+}
+
+.experience-visual {
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    #123f66,
+    #071323 65%,
+    #030812
+  );
+  overflow: hidden;
+}
+
+.experience-visual span {
+  font-size: 100px;
+  filter: drop-shadow(0 0 25px #168bff66);
+  transition: 0.5s;
+}
+
+.experience-card:hover .experience-visual span {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.core-visual {
+  background: radial-gradient(circle, #5a271c, #11101a 70%);
+}
+
+.ocean-visual {
+  background: radial-gradient(circle, #075b83, #071323 70%);
+}
+
+.experience-info {
+  padding: 28px;
+}
+
+.experience-info small {
+  color: #42aaff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.experience-info h3 {
+  margin: 16px 0 12px;
+  font-size: 22px;
+}
+
+.experience-info p {
+  color: #91a4b9;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.experience-info a {
+  color: #48b4ff;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 800px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
   <script type="module">
     import * as THREE from "three";
 
